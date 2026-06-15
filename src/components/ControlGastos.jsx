@@ -24,12 +24,23 @@ const ControlGastos = () => {
   const [data, setData] = React.useState(dataApp);
 
   React.useEffect(() => {
-    console.info("ControlGastos info:", { searchTerm, modalVisible });
-    console.log("ControlGastos state snapshot:", { data, newExpense, editingRecord });
+    console.info("ControlGastos page load info:", {
+      searchTerm,
+      modalVisible,
+      deleteModalVisible,
+      editingRecord,
+      newExpense,
+      data,
+    });
+    console.log("ControlGastos page load snapshot:", {
+      data,
+      newExpense,
+      editingRecord,
+    });
     if (!Array.isArray(data) || data.length === 0) {
-      console.error("ControlGastos error: data is empty or not an array", data);
+      console.error("ControlGastos page load error: data is empty or not an array", data);
     }
-  }, [data, searchTerm, modalVisible, newExpense, editingRecord]);
+  }, []);
 
   /**
    * Updates the key to delete and sets the delete modal visibility to true.
